@@ -1,0 +1,6 @@
+{
+  "name": "Anthropic ($ANTS) — Tiny Ants. Massive Egos.",
+  "description": "Wall Street institutional meets viral Solana memecoin. Live PumpSwap metrics, Colony Wealth & Ego Calculator, and trading terminal for $ANTS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

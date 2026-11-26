@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Syne', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8F6F0;
+    color: #0B132B;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Executive Pinstripe Suit Texture */
+.bg-pinstripe-navy {
+  background-color: #0B132B;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.032) 0px,
+    rgba(255, 255, 255, 0.032) 1px,
+    transparent 1px,
+    transparent 28px
+  );
+}
+
+/* Neoclassical Marble Subtle Architectural Texture */
+.bg-marble-cream {
+  background-color: #F8F6F0;
+  background-image:
+    linear-gradient(to right, rgba(11, 19, 43, 0.03) 1px, transparent 1px),
+    radial-gradient(rgba(11, 19, 43, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px, 24px 24px;
+}
+
+/* Custom Wall Street Range Slider */
+input[type='range'].ants-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type='range'].ants-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+}
+
+input[type='range'].ants-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 6px;
+  background: #D94E28;
+  border: 2px solid #0B132B;
+  margin-top: -6px;
+  box-shadow: 0 2px 6px rgba(11, 19, 43, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type='range'].ants-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #B83D1B;
+}
+
+input[type='range'].ants-range::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 6px;
+  background: #D94E28;
+  border: 2px solid #0B132B;
+  box-shadow: 0 2px 6px rgba(11, 19, 43, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+@keyframes nyse-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-nyse-marquee {
+  display: flex;
+  width: max-content;
+  animation: nyse-marquee 34s linear infinite;
+}
+
+.animate-nyse-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hero-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+@keyframes ego-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(1.1);
+  }
+}
+
+.animate-ego-burst {
+  animation: ego-burst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tick-flash {
+  0% {
+    opacity: 0.65;
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-tick-flash {
+  animation: tick-flash 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-nyse-marquee,
+  .animate-hero-float,
+  .animate-ego-burst,
+  .animate-tick-flash {
+    animation: none;
+  }
+}
